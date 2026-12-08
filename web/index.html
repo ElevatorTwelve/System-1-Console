@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Games Live</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Decision Games</h1>
+    <p>Live System One episodes with a persistent scorecard.</p>
+  </div>
+  <div id="status" class="status">Ready</div>
+</header>
+
+<section class="controls" aria-label="Run controls">
+  <label>Game
+    <select id="game">
+      <option value="snake">Snake</option>
+      <option value="minesweeper">Minesweeper</option>
+      <option value="chess">Chess</option>
+      <option value="go">Go</option>
+      <option value="invaders">Space Invaders</option>
+    </select>
+  </label>
+  <label>Mode
+    <select id="mode">
+      <option value="baseline">Baseline</option>
+      <option value="optimized">Optimized</option>
+    </select>
+  </label>
+  <label id="player-wrap">Model
+    <select id="player"></select>
+  </label>
+  <label id="white-wrap">White
+    <select id="white"></select>
+  </label>
+  <label id="black-wrap">Black
+    <select id="black"></select>
+  </label>
+  <label>Seed
+    <span class="seed-row"><input id="seed" type="number" value="7"><button id="random" type="button">Random</button></span>
+  </label>
+  <label id="board-wrap" hidden>Go board
+    <select id="board-size"><option>9</option><option>13</option><option>19</option></select>
+  </label>
+  <div class="actions">
+    <button id="run" class="run" type="button">▶ Run live</button>
+    <button id="rerun" type="button" disabled>Rerun</button>
+  </div>
+</section>
+
+<main>
+  <section class="stage" aria-label="Live game">
+    <div class="stage-head">
+      <h2 id="game-title">No run yet</h2>
+      <span id="move-label"></span>
+    </div>
+    <div class="board-wrap"><img id="board" alt="Current game board"><div id="game-over" class="game-over" hidden><span>GAME OVER</span><small id="game-over-cause"></small></div></div>
+    <div id="decision" class="decision">Choose a game and model, then run.</div>
+  </section>
+
+  <aside class="scorecard" aria-label="Scorecard">
+    <div class="score-head">
+      <h2>Scorecard</h2>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div id="current" class="current">No current run.</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Game</th><th>Player</th><th>Mode</th><th>Outcome</th><th>p50</th></tr></thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

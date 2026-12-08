@@ -1,0 +1,35 @@
+# Default deny: nothing is published unless it is listed below.
+# Reason: this folder also holds local secrets (.env), multi-gigabyte results,
+# and internal session notes that name private hosts and paths.
+/*
+
+# --- The public harness ---
+!/.gitignore
+!/.env.example
+!/README.md
+!/LICENSE
+!/justfile
+!/requirements.txt
+!/server.py
+!/src/
+!/tests/
+!/tools/
+!/web/
+!/media/
+
+# --- Never, even inside the folders above ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.tournament.lock
+
+# Full-size source of the header (7 MB, carries editor metadata). media/header.jpg is the published copy.
+/media/header_alt_main.png

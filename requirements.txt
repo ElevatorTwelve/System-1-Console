@@ -1,0 +1,4 @@
+chess>=1.11.2
+Pillow>=11.0
+imageio>=2.37
+opencv-python-headless>=4.10
