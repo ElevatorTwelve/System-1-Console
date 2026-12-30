@@ -11,7 +11,12 @@ let activeConfig = null;
 async function loadModels() {
   const data = await fetch('/api/models').then((r) => r.json());
   for (const select of [player, white, black]) {
-    select.innerHTML = data.models.map((name) => `<option value="${name}">${label(name)}</option>`).join('');
+    select.replaceChildren(...data.models.map((name) => {
+      const option = document.createElement('option');
+      option.value = String(name ?? '');
+      option.textContent = String(label(name) ?? '');
+      return option;
+    }));
   }
   player.value = 'jev'; white.value = 'jev'; black.value = 'microsoft';
 }
